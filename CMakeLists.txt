@@ -43,13 +43,12 @@ add_subdirectory(${PROJECT_SOURCE_DIR}/jsoncpp)
 
 add_subdirectory(${PROJECT_SOURCE_DIR}/PIMETextService)
 
-# only build the following components for 32-bit x86 platform
-if("${CMAKE_SIZEOF_VOID_P}" EQUAL "4")
-
-    # build our own forked version of libuv (used by PIMELauncher)
+# build our own forked version of libuv (used by PIMELauncher)
+# Build libuv and PIMELauncher for 32-bit and 64-bit x86 platforms
+# Exclude ARM64 platform (which only needs PIMETextService)
+if("${CMAKE_SIZEOF_VOID_P}" EQUAL "4" OR ("${CMAKE_SIZEOF_VOID_P}" EQUAL "8" AND NOT CMAKE_SYSTEM_PROCESSOR MATCHES "ARM64"))
     add_subdirectory(${PROJECT_SOURCE_DIR}/libuv)
-
     add_subdirectory(${PROJECT_SOURCE_DIR}/PIMELauncher)
-endif("${CMAKE_SIZEOF_VOID_P}" EQUAL "4")
+endif()
 
 enable_testing()
